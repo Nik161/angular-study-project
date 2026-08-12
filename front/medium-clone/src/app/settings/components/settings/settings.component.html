@@ -1,0 +1,71 @@
+<div class="settings-page" *ngIf="currentUser">
+  <div class="container page">
+    <div class="row">
+      <div class="col md-6 ofset-md-3 col-xs-12">
+        <h1 class="text-xs-center">Settings</h1>
+        <mc-backend-error-messages
+          *ngIf="backendErrors$ | async"
+          [backendErrors]="backendErrors$ | async"
+        ></mc-backend-error-messages>
+        <form [formGroup]="form" (ngSubmit)="submit()">
+          <fieldset class="form-group">
+            <fieldset class="form-group">
+              <input
+                type="text"
+                class="form-control form-control-lg"
+                formControlName="image"
+                placeholder="URL of Profile picture"
+              />
+            </fieldset>
+
+            <fieldset class="form-group">
+              <input
+                type="text"
+                class="form-control form-control-lg"
+                formControlName="username"
+                placeholder="Username"
+              />
+            </fieldset>
+
+            <textarea
+              class="form-group form-control form-control-lg"
+              formControlName="bio"
+              placeholder="Short bio about you"
+            >
+            </textarea>
+
+            <fieldset class="form-group">
+              <input
+                type="text"
+                class="form-control form-control-lg"
+                formControlName="email"
+                placeholder="Email"
+              />
+            </fieldset>
+
+            <fieldset class="form-group">
+              <input
+                type="text"
+                class="form-control form-control-lg"
+                formControlName="password"
+                placeholder="Password"
+              />
+            </fieldset>
+
+            <button
+              type="submit"
+              class="btn btn-large btn-primary pull-xs-right"
+              [disabled]="form.invalid || (isSubmitting$ | async)"
+            >
+              Update Settings
+            </button>
+          </fieldset>
+        </form>
+        <hr />
+        <button type="text" class="btn btn-outline-danger" (click)="logout()">
+          Or click here to log out
+        </button>
+      </div>
+    </div>
+  </div>
+</div>
